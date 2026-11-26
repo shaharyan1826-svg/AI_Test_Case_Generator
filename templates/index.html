@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Test Case Generator | Task AI-SD-004</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">AI</div>
+      <div>
+        <h1>AI Test Case Generator</h1>
+        <p>AST Parsing &bull; NLP Type Inference &bull; Scikit-learn ML Classification</p>
+      </div>
+    </div>
+    <div class="meta-pills">
+      <span class="pill pill-purple">Task: AI-SD-004</span>
+      <span class="pill pill-mint">Aryan Shah (DAS013623)</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="control-card">
+      <div class="control-row">
+        <div class="field-group">
+          <label for="sampleSelect">Load Sample Module</label>
+          <select id="sampleSelect">
+            <option value="math_utils">math_utils.py (Arithmetic &amp; Validation)</option>
+            <option value="string_and_validation">string_and_validation.py (NLP &amp; Strings)</option>
+            <option value="api_and_mocking">api_and_mocking.py (External API &amp; Mocks)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="moduleName">Target Module Name</label>
+          <input type="text" id="moduleName" value="math_utils" placeholder="e.g. math_utils" />
+        </div>
+
+        <div class="field-group">
+          <label for="frameworkSelect">Test Framework</label>
+          <select id="frameworkSelect">
+            <option value="unittest">Python unittest (Standard)</option>
+            <option value="pytest">Pytest (@pytest.mark.parametrize)</option>
+          </select>
+        </div>
+
+        <div class="action-group">
+          <button id="generateBtn" class="btn-primary">Generate Test Suite</button>
+        </div>
+      </div>
+
+      <div class="toggles-row">
+        <label class="chk"><input type="checkbox" id="optEdge" checked /> Edge Case Tests</label>
+        <label class="chk"><input type="checkbox" id="optBoundary" checked /> Boundary Value Tests</label>
+        <label class="chk"><input type="checkbox" id="optError" checked /> Exception / Error Tests</label>
+        <label class="chk"><input type="checkbox" id="optParam" checked /> Parametrized Vectors</label>
+        <label class="chk"><input type="checkbox" id="optMock" checked /> Mock Object Generation</label>
+        <label class="chk"><input type="checkbox" id="optExec" checked /> Execute Live Test Suite</label>
+      </div>
+    </section>
+
+    <section class="metrics-grid" id="metricsGrid">
+      <div class="metric-card">
+        <span class="metric-label">Functions Analyzed</span>
+        <strong class="metric-value" id="statFuncs">0</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Test Cases Generated</span>
+        <strong class="metric-value" id="statTests">0</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Estimated Coverage</span>
+        <strong class="metric-value" id="statCov">0%</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Live Execution Status</span>
+        <strong class="metric-value" id="statExec">Ready</strong>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>1. Python Source Code Input</h2>
+          <button id="clearBtn" class="btn-ghost">Clear</button>
+        </div>
+        <textarea id="sourceCode" spellcheck="false"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>2. Generated Unit Test Suite</h2>
+          <div class="panel-actions">
+            <button id="copyBtn" class="btn-ghost">Copy Code</button>
+            <button id="downloadBtn" class="btn-ghost">Download .py</button>
+          </div>
+        </div>
+        <pre id="generatedOutput" class="code-box"># Click "Generate Test Suite" to analyze AST and generate unit tests...</pre>
+      </div>
+    </section>
+
+    <section class="panel full-panel">
+      <div class="panel-header">
+        <h2>3. AST Signature &amp; Scikit-learn ML Classification Breakdown</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="analysisTable">
+          <thead>
+            <tr>
+              <th>Function</th>
+              <th>Parameters &amp; Inferred Types</th>
+              <th>ML Category &amp; Confidence</th>
+              <th>Complexity</th>
+              <th>Detected Exceptions / Calls</th>
+              <th>Est. Coverage</th>
+            </tr>
+          </thead>
+          <tbody id="analysisBody">
+            <tr><td colspan="6" class="empty-row">Run generation to inspect AST &amp; ML analysis.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel full-panel" id="consolePanel">
+      <div class="panel-header">
+        <h2>4. Live Test Runner Output &amp; Coverage Report</h2>
+      </div>
+      <pre id="consoleOutput" class="console-box">Waiting for test execution...</pre>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

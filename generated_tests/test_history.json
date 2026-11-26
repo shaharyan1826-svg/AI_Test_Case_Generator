@@ -1,0 +1,18 @@
+[
+  {
+    "timestamp": "2026-11-25 18:58:17",
+    "module_name": "sample_math",
+    "framework": "unittest",
+    "functions_analyzed": 2,
+    "tests_generated": 10,
+    "estimated_coverage": 98.5
+  },
+  {
+    "timestamp": "2026-11-25 18:58:17",
+    "module_name": "sample_math",
+    "framework": "pytest",
+    "functions_analyzed": 2,
+    "tests_generated": 8,
+    "estimated_coverage": 98.5
+  }
+]
